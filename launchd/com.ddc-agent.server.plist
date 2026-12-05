@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ddc-agent.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/ddc-agent</string>
+        <string>serve</string>
+        <string>--host</string>
+        <string>0.0.0.0</string>
+        <string>--port</string>
+        <string>8765</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>RUST_LOG</key>
+        <string>info</string>
+        <!-- 如需局域网访问并开启鉴权，可改为 0.0.0.0 并取消注释下面两行 -->
+        <!-- <key>DDC_AGENT_TOKEN</key> -->
+        <!-- <string>replace-with-your-secret-token</string> -->
+    </dict>
+
+    <!-- 必须在用户的 GUI (Aqua) 会话中运行，才能通过 IOKit 访问外接显示器 -->
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/ddc-agent.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/ddc-agent.err.log</string>
+</dict>
+</plist>
